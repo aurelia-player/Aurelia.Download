@@ -157,18 +157,34 @@
 
     /* Hero */
     .hero {
-      padding: 56px 0 64px;
+      padding: 28px 0 56px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 48px;
+      gap: 40px;
       align-items: center;
     }
     @media (min-width: 900px) {
       .hero {
-        padding: 76px 0 88px;
+        padding: 72px 0 88px;
         grid-template-columns: 1.08fr 0.92fr;
         gap: 56px;
       }
+    }
+
+    .hero-copy {
+      text-align: left;
+    }
+    .hero-brand {
+      font-size: clamp(46px, 12vw, 76px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.96;
+      color: #ffffff;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .hero-brand span {
+      color: var(--accent-soft);
     }
 
     .eyebrow {
@@ -176,7 +192,7 @@
       align-items: center;
       gap: 8px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent-soft);
@@ -184,7 +200,7 @@
       border-radius: 999px;
       background: rgba(100, 28, 174, 0.16);
       border: 1px solid rgba(178, 120, 240, 0.24);
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
     .eyebrow-dot {
       width: 6px;
@@ -194,12 +210,12 @@
     }
 
     h1 {
-      font-size: clamp(36px, 5.4vw, 58px);
+      font-size: clamp(28px, 4.2vw, 44px);
       font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.04;
-      color: #ffffff;
-      margin-bottom: 18px;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: #f0eff5;
+      margin-bottom: 16px;
     }
     h1 em {
       font-style: normal;
@@ -826,8 +842,9 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero">
-      <div>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="hero-brand">Aurelia<span>.</span></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
           Android 12+ · v1.0.0 · Local-First
@@ -1143,6 +1160,15 @@
   </footer>
 
   <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.addEventListener('load', () => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      });
+    }
     (function () {
       const tabs = document.querySelectorAll('.screen-tab');
       const panes = document.querySelectorAll('.mock-pane');
