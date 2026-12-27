@@ -3,79 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurelia — Reproductor Hi-Res para Android</title>
-  <meta name="description" content="Aurelia es un reproductor de música local de alta resolución para Android. FLAC, letras sincronizadas, Canvas, Wrapped privado y efecto Tape Stop. Sin anuncios ni cuentas." />
-  <meta name="theme-color" content="#000000" />
+  <title>Aurelia — Hi-Res Music para Android</title>
+  <meta name="description" content="Aurelia es un reproductor de música local de alta resolución para Android. FLAC, letras sincronizadas, AutoMix, Wrapped privado y efecto Tape Stop. Sin anuncios ni cuentas." />
+  <meta name="theme-color" content="#0B0214" />
+  <link rel="icon" type="image/svg+xml" href="aurelia-icon.svg" />
   <link rel="icon" type="image/png" href="aurelia-icon.png" />
+  <link rel="apple-touch-icon" href="aurelia-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
-      --bg: #000000;
-      --surface: #0e0e10;
-      --card: #141417;
+      --bg: #05020a;
+      --bg-deep: #0b0214;
+      --surface: #100918;
+      --card: rgba(20, 12, 30, 0.72);
+      --card-solid: #130b1d;
       --card-border: rgba(255, 255, 255, 0.08);
-      --ink: #f5f5f7;
-      --muted: #9a9aa6;
-      --subtle: #686875;
+      --card-border-hover: rgba(176, 146, 212, 0.34);
+      --ink: #f4f4f4;
+      --muted: #b3b3b3;
+      --subtle: #7e7788;
       --accent: #641cae;
-      --accent-soft: #b278f0;
+      --accent-hover: #7725c9;
+      --accent-soft: #b092d4;
+      --accent-glow: rgba(124, 58, 237, 0.38);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; }
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
 
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-sans);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
       line-height: 1.5;
     }
 
-    /* Ambient backdrop inspired by Aurelia's own AmbientReactiveBackdrop */
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Ambient obsidian-violet backdrop */
     .ambient-canvas {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       overflow: hidden;
-      background: #000000;
+      background: radial-gradient(circle at 50% -10%, #170629 0%, #05020a 58%, #020105 100%);
     }
     .ambient-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.34;
+      filter: blur(120px);
+      opacity: 0.38;
       transform: translate3d(0, 0, 0);
     }
     .ambient-orb.one {
-      width: 560px;
-      height: 560px;
-      top: -180px;
+      width: 640px;
+      height: 640px;
+      top: -220px;
       left: 50%;
-      margin-left: -420px;
-      background: radial-gradient(circle, #641cae 0%, rgba(100, 28, 174, 0) 72%);
-      animation: driftA 16s ease-in-out infinite alternate;
+      margin-left: -460px;
+      background: radial-gradient(circle, #641cae 0%, rgba(100, 28, 174, 0) 70%);
+      animation: driftA 18s ease-in-out infinite alternate;
     }
     .ambient-orb.two {
-      width: 460px;
-      height: 460px;
-      top: 120px;
-      right: -120px;
-      background: radial-gradient(circle, #381068 0%, rgba(56, 16, 104, 0) 72%);
-      animation: driftB 20s ease-in-out infinite alternate;
+      width: 520px;
+      height: 520px;
+      top: 140px;
+      right: -160px;
+      background: radial-gradient(circle, #4c1d95 0%, rgba(76, 29, 149, 0) 72%);
+      animation: driftB 22s ease-in-out infinite alternate;
+    }
+    .ambient-orb.three {
+      width: 420px;
+      height: 420px;
+      bottom: -160px;
+      left: -120px;
+      opacity: 0.2;
+      background: radial-gradient(circle, #7e22ce 0%, rgba(126, 34, 206, 0) 72%);
     }
     @keyframes driftA {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(40px, 28px, 0) scale(1.08); }
+      100% { transform: translate3d(44px, 28px, 0) scale(1.06); }
     }
     @keyframes driftB {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-36px, 24px, 0) scale(0.95); }
+      100% { transform: translate3d(-40px, 26px, 0) scale(0.94); }
+    }
+
+    /* Subtle noise-free grid hairline texture */
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 24%, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 24%, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
     }
 
     /* Navigation */
@@ -83,51 +119,69 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(11, 2, 20, 0.68);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .nav-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
+
+    /* Official Lockup B Brand */
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--ink);
     }
     .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
       display: block;
     }
-    .brand span {
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.02em;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 3px;
     }
+    .brand-wordmark {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .brand-tagline {
+      font-weight: 500;
+      font-size: 8px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
     .nav-links {
       display: none;
       align-items: center;
-      gap: 26px;
-      font-size: 13.5px;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--muted);
     }
     .nav-links a {
       color: inherit;
       text-decoration: none;
-      transition: color 0.15s ease;
+      transition: color 0.16s ease;
     }
     .nav-links a:hover { color: var(--ink); }
+
     .nav-cta {
       display: inline-flex;
       align-items: center;
@@ -138,13 +192,18 @@
       color: #ffffff;
       font-size: 13px;
       font-weight: 600;
+      letter-spacing: -0.01em;
       text-decoration: none;
-      transition: background 0.15s ease, transform 0.12s ease;
+      box-shadow: 0 6px 20px rgba(100, 28, 174, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.18s ease;
     }
-    .nav-cta:hover { background: #7524c7; }
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 8px 24px rgba(119, 37, 201, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
     .nav-cta:active { transform: scale(0.97); }
 
-    @media (min-width: 760px) {
+    @media (min-width: 780px) {
       .nav-links { display: flex; }
     }
 
@@ -157,16 +216,16 @@
 
     /* Hero */
     .hero {
-      padding: 40px 0 60px;
+      padding: 46px 0 68px;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 44px;
+      gap: 48px;
       align-items: center;
     }
-    @media (min-width: 900px) {
+    @media (min-width: 920px) {
       .hero {
-        padding: 76px 0 88px;
-        grid-template-columns: 1.08fr 0.92fr;
+        padding: 78px 0 94px;
+        grid-template-columns: 1.06fr 0.94fr;
         gap: 56px;
       }
     }
@@ -174,52 +233,57 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11.5px;
-      letter-spacing: 0.04em;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-soft);
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(100, 28, 174, 0.16);
-      border: 1px solid rgba(178, 120, 240, 0.24);
-      margin-bottom: 22px;
+      background: rgba(100, 28, 174, 0.18);
+      border: 1px solid rgba(176, 146, 212, 0.26);
+      margin-bottom: 24px;
     }
     .eyebrow-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent-soft);
+      background: #c084fc;
+      box-shadow: 0 0 10px rgba(192, 132, 252, 0.8);
     }
 
     h1 {
-      font-size: clamp(36px, 5.4vw, 58px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
+      font-size: clamp(38px, 5.4vw, 60px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
       line-height: 1.04;
-      color: #ffffff;
-      margin-bottom: 18px;
+      color: var(--ink);
+      margin-bottom: 20px;
     }
     h1 em {
       font-style: normal;
-      color: var(--accent-soft);
+      background: linear-gradient(110deg, #f4f4f4 0%, #d8b4fe 52%, #9333ea 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .lead {
       font-size: 16.5px;
+      font-weight: 400;
       color: var(--muted);
       max-width: 490px;
       line-height: 1.62;
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
     .btn-primary {
       display: inline-flex;
@@ -228,18 +292,19 @@
       gap: 10px;
       padding: 15px 28px;
       border-radius: 999px;
-      background: #ffffff;
-      color: #000000;
+      background: var(--ink);
+      color: #0b0214;
       font-size: 15px;
       font-weight: 700;
       text-decoration: none;
-      letter-spacing: -0.01em;
-      box-shadow: 0 14px 36px rgba(100, 28, 174, 0.34);
-      transition: transform 0.14s ease, background 0.14s ease;
+      letter-spacing: -0.015em;
+      box-shadow: 0 16px 40px rgba(100, 28, 174, 0.36);
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.18s ease;
     }
     .btn-primary:hover {
-      background: #ececf2;
+      background: #ffffff;
       transform: translateY(-1px);
+      box-shadow: 0 20px 46px rgba(124, 58, 237, 0.45);
     }
     .btn-primary:active { transform: scale(0.98); }
 
@@ -250,25 +315,25 @@
       padding: 14px 22px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--card-border);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--ink);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(176, 146, 212, 0.35);
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--subtle);
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-mono);
     }
     .hero-meta span::before {
       content: "• ";
@@ -282,14 +347,29 @@
       flex-direction: column;
       align-items: center;
       gap: 16px;
+      position: relative;
+    }
+    .showcase-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      top: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.32) 0%, rgba(100, 28, 174, 0) 70%);
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
     }
     .screen-tabs {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       gap: 4px;
       padding: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--card-border);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
     }
     .screen-tab {
       border: 0;
@@ -297,35 +377,39 @@
       color: var(--muted);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease;
     }
+    .screen-tab:hover { color: var(--ink); }
     .screen-tab.active {
       background: var(--accent);
       color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(100, 28, 174, 0.4);
     }
 
     .phone-frame {
+      position: relative;
+      z-index: 1;
       width: 312px;
       height: 620px;
-      border-radius: 42px;
+      border-radius: 44px;
       padding: 10px;
-      background: linear-gradient(155deg, #2b2b31 0%, #121215 48%, #1e1e23 100%);
+      background: linear-gradient(155deg, #32263f 0%, #110b17 48%, #22172e 100%);
       box-shadow:
-        0 34px 90px rgba(0, 0, 0, 0.9),
-        0 0 0 1px rgba(255, 255, 255, 0.09),
-        0 18px 60px rgba(100, 28, 174, 0.25);
-      position: relative;
+        0 38px 96px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 20px 64px rgba(100, 28, 174, 0.28);
     }
     .phone-screen {
       width: 100%;
       height: 100%;
-      border-radius: 33px;
+      border-radius: 35px;
       overflow: hidden;
-      background: #09070d;
+      background: #0b0214;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -361,26 +445,27 @@
 
     /* Pane 1: Now Playing */
     .pane-player {
-      background: radial-gradient(circle at 50% 24%, rgba(128, 36, 214, 0.52), rgba(20, 10, 32, 0.95) 54%, #060608 100%);
+      background: radial-gradient(circle at 50% 22%, rgba(126, 34, 206, 0.5), rgba(18, 6, 32, 0.96) 54%, #050209 100%);
     }
     .mock-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10.5px;
+      font-size: 10px;
+      font-weight: 500;
       color: rgba(255, 255, 255, 0.65);
       margin-bottom: 18px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.1em;
     }
     .mock-cover {
       width: 100%;
       aspect-ratio: 1;
-      border-radius: 14px;
+      border-radius: 16px;
       background:
-        radial-gradient(circle at 28% 30%, #d174ff 0%, transparent 45%),
-        radial-gradient(circle at 75% 70%, #521398 0%, transparent 55%),
-        linear-gradient(135deg, #1b0d2e 0%, #3d1468 50%, #0d0816 100%);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
+        radial-gradient(circle at 30% 28%, rgba(192, 132, 252, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 74% 72%, rgba(100, 28, 174, 0.6) 0%, transparent 56%),
+        linear-gradient(135deg, #160726 0%, #2a0d47 52%, #0b0214 100%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       position: relative;
       overflow: hidden;
       margin-bottom: 18px;
@@ -389,20 +474,20 @@
       justify-content: center;
     }
     .mock-cover-ring {
-      width: 68%;
-      height: 68%;
+      width: 66%;
+      height: 66%;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.28) 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(11, 2, 20, 0.4) 70%);
     }
     .mock-cover-ring img {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      width: 96px;
+      height: 96px;
+      display: block;
+      filter: drop-shadow(0 10px 26px rgba(124, 58, 237, 0.5));
     }
     .mock-track-row {
       display: flex;
@@ -411,7 +496,7 @@
       margin-bottom: 14px;
     }
     .mock-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
-    .mock-artist { font-size: 12.5px; color: rgba(255, 255, 255, 0.65); }
+    .mock-artist { font-size: 12.5px; color: rgba(255, 255, 255, 0.64); }
     .mock-heart { color: var(--accent-soft); font-size: 18px; }
 
     .mock-bar {
@@ -424,7 +509,7 @@
     .mock-bar-fill {
       width: 44%;
       height: 100%;
-      background: #ffffff;
+      background: linear-gradient(90deg, #c084fc 0%, #f4f4f4 100%);
       border-radius: 999px;
     }
     .mock-times {
@@ -432,18 +517,19 @@
       align-items: center;
       justify-content: space-between;
       font-size: 10px;
-      color: rgba(255, 255, 255, 0.55);
-      font-family: "JetBrains Mono", monospace;
+      color: rgba(255, 255, 255, 0.58);
+      font-family: var(--font-mono);
       margin-bottom: 14px;
     }
     .mock-badge {
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 9px;
+      background: rgba(100, 28, 174, 0.36);
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      color: #f4f4f4;
+      font-size: 8.5px;
       font-weight: 600;
+      letter-spacing: 0.06em;
     }
     .mock-controls {
       display: flex;
@@ -456,36 +542,39 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background: #ffffff;
-      color: #000000;
+      background: #f4f4f4;
+      color: #0b0214;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     }
     .mock-mini-lyrics {
       margin-top: auto;
       border-radius: 14px;
       padding: 11px 13px;
-      background: rgba(100, 28, 174, 0.48);
+      background: rgba(100, 28, 174, 0.42);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .mock-mini-lyrics small {
       display: block;
-      font-size: 10px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.72);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
       margin-bottom: 4px;
     }
     .mock-mini-lyrics p {
       font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #f4f4f4;
     }
 
     /* Pane 2: Lyrics */
     .pane-lyrics {
-      background: linear-gradient(180deg, #4b157f 0%, #240a3d 62%, #0e0616 100%);
+      background: linear-gradient(180deg, #4b157f 0%, #240a3d 62%, #0b0214 100%);
     }
     .lyric-lines {
       margin-top: 14px;
@@ -496,9 +585,9 @@
     }
     .lyric-lines p {
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.18;
+      line-height: 1.2;
       color: rgba(255, 255, 255, 0.36);
     }
     .lyric-lines p.active {
@@ -512,15 +601,15 @@
       justify-content: space-between;
       padding: 9px 12px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
     }
 
     /* Pane 3: Wrapped */
     .pane-wrapped {
-      background: radial-gradient(circle at 80% 18%, rgba(168, 85, 247, 0.42), #100b18 55%, #070709 100%);
+      background: radial-gradient(circle at 80% 18%, rgba(168, 85, 247, 0.42), #100b18 55%, #06020a 100%);
     }
     .wrapped-card {
       margin-top: 10px;
@@ -530,15 +619,15 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .wrapped-kicker {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 9.5px;
+      font-weight: 600;
       color: var(--accent-soft);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
     .wrapped-big {
-      font-size: 38px;
-      font-weight: 800;
+      font-size: 40px;
+      font-weight: 700;
       letter-spacing: -0.04em;
       margin: 6px 0 4px;
     }
@@ -559,20 +648,21 @@
       padding: 10px 12px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 12px;
     }
-    .wrapped-row strong { color: #ffffff; font-weight: 600; }
-    .wrapped-row span { color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+    .wrapped-row strong { color: var(--ink); font-weight: 600; }
+    .wrapped-row span { color: var(--accent-soft); font-family: var(--font-mono); font-size: 11px; }
 
     /* Pane 4: Audio / Tape Stop */
     .pane-audio {
-      background: linear-gradient(180deg, #141418 0%, #09090b 100%);
+      background: linear-gradient(180deg, #160c22 0%, #09050e 100%);
     }
     .audio-tile {
       margin-top: 12px;
       padding: 14px;
       border-radius: 16px;
-      background: #1b1b20;
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .audio-tile-head {
@@ -581,7 +671,7 @@
       justify-content: space-between;
       margin-bottom: 6px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
     }
     .toggle-pill {
       width: 36px;
@@ -605,18 +695,17 @@
       height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
-      position: relative;
     }
     .slider-track i {
       display: block;
       height: 100%;
       border-radius: 999px;
-      background: var(--accent-soft);
+      background: linear-gradient(90deg, #7e22ce 0%, #d8b4fe 100%);
     }
 
     /* Section headings */
     .section {
-      padding: 64px 0;
+      padding: 68px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
     .section-head {
@@ -624,23 +713,25 @@
       margin-bottom: 36px;
     }
     .section-kicker {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11.5px;
+      font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.22em;
       color: var(--accent-soft);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     h2 {
-      font-size: clamp(26px, 3.6vw, 38px);
-      font-weight: 800;
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.12;
+      line-height: 1.1;
       margin-bottom: 12px;
+      color: var(--ink);
     }
     .section-head p {
       color: var(--muted);
       font-size: 15.5px;
+      line-height: 1.6;
     }
 
     /* Asymmetric Editorial Bento */
@@ -650,41 +741,52 @@
       gap: 14px;
     }
     @media (min-width: 780px) {
-      .bento {
-        grid-template-columns: repeat(12, 1fr);
-      }
+      .bento { grid-template-columns: repeat(12, 1fr); }
       .span-7 { grid-column: span 7; }
       .span-5 { grid-column: span 5; }
-      .span-4 { grid-column: span 4; }
-      .span-8 { grid-column: span 8; }
-      .span-6 { grid-column: span 6; }
     }
     .bento-card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: 26px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
       position: relative;
       overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      pointer-events: none;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-border-hover);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     }
     .bento-card.highlight {
-      background: linear-gradient(145deg, rgba(100, 28, 174, 0.24) 0%, #141417 65%);
-      border-color: rgba(178, 120, 240, 0.22);
+      background: linear-gradient(145deg, rgba(100, 28, 174, 0.26) 0%, rgba(16, 10, 24, 0.85) 68%);
+      border-color: rgba(176, 146, 212, 0.24);
     }
     .bento-card h3 {
       font-size: 19px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
+      color: var(--ink);
     }
     .bento-card p {
       font-size: 14px;
       color: var(--muted);
-      line-height: 1.58;
+      line-height: 1.6;
     }
     .codec-row {
       display: flex;
@@ -692,13 +794,14 @@
       gap: 8px;
     }
     .codec-chip {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 500;
+      letter-spacing: 0.04em;
       padding: 5px 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       color: var(--ink);
     }
 
@@ -712,13 +815,15 @@
       .steps { grid-template-columns: repeat(3, 1fr); }
     }
     .step-card {
-      background: var(--surface);
+      background: var(--card-solid);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 24px;
+      padding: 26px;
+      transition: border-color 0.2s ease;
     }
+    .step-card:hover { border-color: var(--card-border-hover); }
     .step-num {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--accent-soft);
       margin-bottom: 12px;
@@ -726,39 +831,40 @@
     }
     .step-card h3 {
       font-size: 16.5px;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 8px;
       letter-spacing: -0.015em;
+      color: var(--ink);
     }
     .step-card p {
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     /* Security strip */
     .security-box {
       border-radius: 24px;
-      padding: 28px;
-      background: linear-gradient(135deg, rgba(20, 20, 24, 0.95), rgba(14, 14, 17, 0.98));
-      border: 1px solid var(--card-border);
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(24, 12, 38, 0.92), rgba(11, 2, 20, 0.96));
+      border: 1px solid rgba(176, 146, 212, 0.18);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 24px;
       align-items: center;
     }
     @media (min-width: 820px) {
       .security-box {
-        grid-template-columns: 1.3fr 1fr;
-        padding: 34px;
+        grid-template-columns: 1.25fr 1fr;
+        padding: 36px;
       }
     }
     .sec-list {
       list-style: none;
       display: grid;
-      gap: 10px;
+      gap: 11px;
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(244, 244, 244, 0.86);
     }
     .sec-list li {
       display: flex;
@@ -766,7 +872,7 @@
       gap: 10px;
     }
     .sec-check {
-      color: var(--accent-soft);
+      color: #c084fc;
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -781,18 +887,29 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       font-size: 13px;
       color: var(--subtle);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-brand img {
+      width: 28px;
+      height: 28px;
     }
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
+      font-weight: 500;
     }
     .footer-links a {
       color: var(--muted);
       text-decoration: none;
+      transition: color 0.15s ease;
     }
     .footer-links a:hover { color: var(--ink); }
   </style>
@@ -801,13 +918,18 @@
   <div class="ambient-canvas" aria-hidden="true">
     <div class="ambient-orb one"></div>
     <div class="ambient-orb two"></div>
+    <div class="ambient-orb three"></div>
+    <div class="ambient-grid"></div>
   </div>
 
   <header>
     <div class="nav-inner">
       <a class="brand" href="#">
-        <img src="aurelia-icon.png" alt="Aurelia" />
-        <span>Aurelia</span>
+        <img src="aurelia-logo-mark.svg" alt="Aurelia" />
+        <div class="brand-text">
+          <span class="brand-wordmark">Aurelia</span>
+          <span class="brand-tagline">Hi-Res Music</span>
+        </div>
       </a>
       <nav class="nav-links" aria-label="Navegación">
         <a href="#funciones">Funciones</a>
@@ -830,13 +952,13 @@
       <div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Android 12+ · v1.1.0 · Local-First
+          <span class="tabular-nums">Android 12+ · v1.1.0 · Local-First</span>
         </div>
         <h1>Tu música local, <em>como merece sonar.</em></h1>
         <p class="lead">
-          Aurelia es un reproductor de musica para Android:
-          con ambientacion, letras sincronizadas, automix
-          comodidad y sin ANUNCIOS.
+          Aurelia es un reproductor de música de alta resolución para Android:
+          con ambientación reactiva, letras sincronizadas, AutoMix,
+          máxima comodidad y sin anuncios.
         </p>
 
         <div class="hero-actions">
@@ -854,8 +976,8 @@
           <a class="btn-secondary" href="#funciones">Ver qué incluye</a>
         </div>
 
-        <div class="hero-meta">
-          <span>APK oficial </span>
+        <div class="hero-meta tabular-nums">
+          <span>APK oficial</span>
           <span>Peso 1.67 MB</span>
           <span>Actualizaciones automáticas</span>
         </div>
@@ -863,6 +985,7 @@
 
       <!-- Interactive App Preview -->
       <div class="showcase-wrap">
+        <div class="showcase-glow" aria-hidden="true"></div>
         <div class="screen-tabs" role="tablist" aria-label="Vistas de Aurelia">
           <button class="screen-tab active" data-pane="player" type="button">Reproductor</button>
           <button class="screen-tab" data-pane="lyrics" type="button">Letras</button>
@@ -883,7 +1006,7 @@
               </div>
               <div class="mock-cover">
                 <div class="mock-cover-ring">
-                  <img src="aurelia-icon.png" alt="Portada Aurelia" />
+                  <img src="aurelia-logo-mark.svg" alt="Aurelia" />
                 </div>
               </div>
               <div class="mock-track-row">
@@ -894,7 +1017,7 @@
                 <span class="mock-heart">♥</span>
               </div>
               <div class="mock-bar"><div class="mock-bar-fill"></div></div>
-              <div class="mock-times">
+              <div class="mock-times tabular-nums">
                 <span>1:24</span>
                 <span class="mock-badge">FLAC · 24-BIT / 96 KHZ</span>
                 <span>3:18</span>
@@ -932,7 +1055,7 @@
               </div>
               <div class="lyric-sync-pill">
                 <span>Sincronía fina</span>
-                <span style="font-family:'JetBrains Mono',monospace;color:#fff">-0.2s · 0.0s · +0.2s</span>
+                <span class="tabular-nums" style="font-family:var(--font-mono);color:#fff">-0.2s · 0.0s · +0.2s</span>
               </div>
             </div>
 
@@ -945,7 +1068,7 @@
               </div>
               <div class="wrapped-card">
                 <div class="wrapped-kicker">Resumen privado local</div>
-                <div class="wrapped-big">48.6 h</div>
+                <div class="wrapped-big tabular-nums">48.6 h</div>
                 <div class="wrapped-sub">Escuchadas este mes · 100 % en tu teléfono</div>
               </div>
               <div class="wrapped-list">
@@ -967,30 +1090,30 @@
                   <span>Efecto Tape Stop (Disco)</span>
                   <span class="toggle-pill"></span>
                 </div>
-                <p style="font-size:11.5px;color:#9a9aa6;line-height:1.45">
+                <p style="font-size:11.5px;color:#b3b3b3;line-height:1.45">
                   Al pausar frena velocidad y tono como un vinilo real; al reanudar acelera suave.
                 </p>
               </div>
               <div class="audio-tile">
                 <div class="audio-tile-head">
                   <span>Fade In (Encendido)</span>
-                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#b278f0">0.80 s</span>
+                  <span class="tabular-nums" style="font-family:var(--font-mono);font-size:11px;color:#b092d4">0.80 s</span>
                 </div>
                 <div class="slider-track"><i style="width:45%"></i></div>
               </div>
               <div class="audio-tile">
                 <div class="audio-tile-head">
                   <span>Fade Out (Freno)</span>
-                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#b278f0">0.90 s</span>
+                  <span class="tabular-nums" style="font-family:var(--font-mono);font-size:11px;color:#b092d4">0.90 s</span>
                 </div>
                 <div class="slider-track"><i style="width:52%"></i></div>
               </div>
               <div class="audio-tile">
                 <div class="audio-tile-head">
                   <span>Perfil de energía</span>
-                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff">AUTO</span>
+                  <span style="font-family:var(--font-mono);font-size:11px;color:#f4f4f4">AUTO</span>
                 </div>
-                <p style="font-size:11px;color:#9a9aa6">Ajusta FPS y fondo según tu batería.</p>
+                <p style="font-size:11px;color:#b3b3b3">Ajusta FPS y fondo según tu batería.</p>
               </div>
             </div>
           </div>
@@ -1002,10 +1125,10 @@
     <section class="section" id="funciones">
       <div class="section-head">
         <div class="section-kicker">Qué incluye Aurelia</div>
-        <h2>Pensada para escuchar albumes completos.</h2>
+        <h2>Pensada para escuchar álbumes completos.</h2>
         <p>
-          Cada detalle cuenta, la comodidad es lo importante
-          sobre todo que sea de calidad.
+          Cada detalle cuenta: la comodidad es lo importante,
+          y sobre todo que suene con la máxima calidad.
         </p>
       </div>
 
@@ -1034,7 +1157,7 @@
             <h3>Letras sincronizadas y traducción</h3>
             <p>
               Desplazamiento fluido al ritmo exacto de la canción, ajuste fino de
-              sincronización por pista (`-0.5s` a `+0.5s`) y tarjeta fija en el reproductor.
+              sincronización por pista (<span class="tabular-nums">-0.5s</span> a <span class="tabular-nums">+0.5s</span>) y tarjeta fija en el reproductor.
             </p>
           </div>
           <div class="codec-row">
@@ -1091,7 +1214,7 @@
           <h3>Descarga el APK</h3>
           <p>
             Toca el botón <strong>Descargar para Android</strong> en esta página para bajar
-            el instalador oficial firmado (1.67 MB).
+            el instalador oficial firmado (<span class="tabular-nums">1.67 MB</span>).
           </p>
         </div>
         <div class="step-card">
@@ -1119,7 +1242,7 @@
         <div>
           <div class="section-kicker">Seguridad y Privacidad</div>
           <h2>Tu música nunca sale de tu celular.</h2>
-          <p style="color:var(--muted);font-size:14.5px;margin-top:8px">
+          <p style="color:var(--muted);font-size:14.5px;margin-top:8px;line-height:1.6">
             Aurelia funciona en modo Local-First. No recopila datos personales, no tiene
             publicidad y exige HTTPS para cualquier consulta opcional de letras.
           </p>
@@ -1135,7 +1258,10 @@
   </main>
 
   <footer>
-    <div>Aurelia Music Player · v1.1.0 · Reproductor local para Android 12+</div>
+    <div class="footer-brand">
+      <img src="aurelia-logo-mark.svg" alt="Aurelia" />
+      <span><strong>Aurelia</strong> · <span class="tabular-nums">v1.1.0</span> · Reproductor Hi-Res local para Android 12+</span>
+    </div>
     <div class="footer-links">
       <a href="https://github.com/aurelia-player/Aurelia.Download/releases/latest">Releases</a>
       <a href="privacy.html">Privacidad y Términos</a>
