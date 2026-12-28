@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación a Aurelia</title>
+  <meta name="theme-color" content="#0B0214" />
+  <link rel="icon" type="image/svg+xml" href="aurelia-icon.svg" />
+  <link rel="icon" type="image/png" href="aurelia-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #1d0736 0%, #05020a 62%, #000000 100%);
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(16, 12, 24, 0.92);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      margin: 0 auto 18px;
+      display: block;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #5b4bff);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="aurelia-icon.png" alt="Aurelia" />
+    <h1 id="title">Invitación a Aurelia</h1>
+    <p id="subtitle">Toca el botón para abrir Aurelia y agregarse al instante.</p>
+    <a id="openBtn" class="btn btn-primary" href="com.aurelia.music://add">Abrir Aurelia y aceptar</a>
+    <a class="btn btn-secondary" href="https://github.com/aurelia-player/Aurelia.Download/releases/latest/download/Aurelia.apk">Descargar Aurelia</a>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get('u') || params.get('username') || '').trim().replace(/^@+/, '').toLowerCase();
+      var user = /^[a-z0-9._]{3,24}$/.test(raw) ? raw : '';
+      var fallback = 'https://aurelia-player.github.io/Aurelia.Download/';
+      var deepLink = user ? 'com.aurelia.music://add?u=' + encodeURIComponent(user) : 'com.aurelia.music://add';
+      var androidIntent = user
+        ? 'intent://add?u=' + encodeURIComponent(user) + '#Intent;scheme=com.aurelia.music;package=com.aurelia.music;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end'
+        : 'intent://add#Intent;scheme=com.aurelia.music;package=com.aurelia.music;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+
+      if (user) {
+        document.getElementById('title').textContent = '@' + user + ' te invitó a Aurelia';
+        document.getElementById('subtitle').textContent = 'Abre Aurelia para aceptar la invitación, quedar agregados al instante y compartir música.';
+      }
+      var isAndroid = /android/i.test(navigator.userAgent || '');
+      document.getElementById('openBtn').setAttribute('href', isAndroid ? androidIntent : deepLink);
+      if (isAndroid && user) {
+        setTimeout(function () {
+          window.location.href = deepLink;
+        }, 250);
+      }
+    })();
+  </script>
+</body>
+</html>
